@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "StarLens AR · 실시간 밤하늘 별자리 카메라",
+  "short_name": "StarLens AR",
+  "description": "스마트폰 카메라로 밤하늘을 비추거나 사진을 넣어 별자리·행성·신화를 확인하고 나만의 별자리 라이브러리를 만드는 천체 관측 앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040816",
+  "theme_color": "#040816",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./starlens-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* === 1. 미드나잇 천문대 (기본 다크) === */
+:root,
+[data-theme='midnight-observatory'] {
+  --bg-deep: #040816;
+  --bg-deep-gradient: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.12), transparent 45%), #040816;
+  --bg-panel: rgba(10, 18, 38, 0.86);
+  --bg-card: rgba(16, 28, 56, 0.78);
+  --bg-chip: rgba(30, 48, 88, 0.60);
+  --bg-inset: rgba(10, 18, 38, 0.60);
+  --bg-modal: rgba(10, 18, 38, 0.96);
+  --bg-tabbar: rgba(6, 11, 24, 0.96);
+  --bg-toast: rgba(8, 22, 46, 0.95);
+
+  --border-subtle: rgba(125, 175, 255, 0.22);
+  --border-bright: rgba(92, 225, 230, 0.62);
+
+  --text-main: #edf4ff;
+  --text-sub: #9cb4d8;
+  --text-page-title: #edf4ff;
+  --text-page-sub: #9cb4d8;
+  --text-card-main: #edf4ff;
+  --text-card-sub: #9cb4d8;
+
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --chip-active-text: #ffffff;
+  --cta-lip: #0369a1;
+
+  --shutter-bg: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  --shutter-ink: #ffffff;
+  --shutter-border: rgba(255, 255, 255, 0.82);
+  --shutter-shadow: 0 8px 28px rgba(14, 165, 233, 0.45);
+
+  --hud-bg: rgba(10, 18, 38, 0.84);
+  --hud-text: #edf4ff;
+  --hud-sub: #9cb4d8;
+  --hud-border: rgba(125, 175, 255, 0.24);
+  --hud-active-bg: rgba(56, 189, 248, 0.28);
+  --hud-active-text: #ffffff;
+
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.16);
+  --danger: #f87171;
+  --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.34);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.72);
+  --font-heading: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+
+  font-family: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* === 2. 고전 천구의 · 앤틱 골드 (투톤: 옥스퍼드 네이비 바깥 + 무눈부심 양피지 카드) === */
+[data-theme='antique-atlas'] {
+  --bg-deep: #0e1b30;
+  --bg-deep-gradient: radial-gradient(circle at 80% 10%, rgba(200, 146, 40, 0.14), transparent 44%), #0e1b30;
+  --bg-panel: rgba(236, 227, 208, 0.96);
+  --bg-card: #ece3d0;
+  --bg-chip: #dfd2b8;
+  --bg-inset: #e3d7be;
+  --bg-modal: #f3ecdd;
+  --bg-tabbar: rgba(10, 21, 38, 0.97);
+  --bg-toast: #162844;
+
+  --border-subtle: #c2b191;
+  --border-bright: #a87518;
+
+  --text-main: #1a2433;
+  --text-sub: #4c596c;
+  --text-page-title: #f6eedc;
+  --text-page-sub: #c9d5e6;
+  --text-card-main: #1a2433;
+  --text-card-sub: #4c596c;
+
+  --accent: #9c2b2b;
+  --accent-strong: #9c2b2b;
+  --accent-ink: #fffaf0;
+  --accent-glow: rgba(180, 126, 28, 0.22);
+  --chip-active-text: #1a2433;
+  --cta-lip: #6f1c1c;
+
+  --shutter-bg: linear-gradient(135deg, #c89228, #9c6b14);
+  --shutter-ink: #fffdf8;
+  --shutter-border: rgba(255, 244, 214, 0.85);
+  --shutter-shadow: 0 8px 26px rgba(200, 146, 40, 0.42);
+
+  --hud-bg: rgba(14, 27, 48, 0.88);
+  --hud-text: #f7efe0;
+  --hud-sub: #d7c7a3;
+  --hud-border: rgba(226, 185, 95, 0.35);
+  --hud-active-bg: rgba(200, 146, 40, 0.32);
+  --hud-active-text: #fff7e2;
+
+  --success: #166534;
+  --success-bg: rgba(22, 101, 52, 0.14);
+  --danger: #b91c1c;
+  --shadow-card: 0 8px 24px rgba(5, 10, 22, 0.28);
+  --shadow-modal: 0 24px 60px rgba(4, 10, 22, 0.72);
+  --font-heading: 'Gowun Batang', 'Noto Sans KR', serif;
+  color-scheme: dark;
+}
+
+/* === 3. 코닥 골드 · 빈티지 필름 (다크) === */
+[data-theme='kodak-vintage'] {
+  --bg-deep: #12100d;
+  --bg-deep-gradient: radial-gradient(circle at 15% 12%, rgba(255, 184, 0, 0.12), transparent 46%), #12100d;
+  --bg-panel: rgba(26, 22, 18, 0.90);
+  --bg-card: #201b16;
+  --bg-chip: #2f2820;
+  --bg-inset: #181410;
+  --bg-modal: #1c1813;
+  --bg-tabbar: rgba(15, 13, 10, 0.97);
+  --bg-toast: #241d15;
+
+  --border-subtle: rgba(255, 198, 75, 0.22);
+  --border-bright: rgba(255, 184, 0, 0.72);
+
+  --text-main: #faf4e6;
+  --text-sub: #cbbba2;
+  --text-page-title: #faf4e6;
+  --text-page-sub: #cbbba2;
+  --text-card-main: #faf4e6;
+  --text-card-sub: #cbbba2;
+
+  --accent: #ffb800;
+  --accent-strong: #ffb800;
+  --accent-ink: #22180c;
+  --accent-glow: rgba(255, 184, 0, 0.22);
+  --chip-active-text: #fff7dc;
+  --cta-lip: #c78600;
+
+  --shutter-bg: linear-gradient(135deg, #ffb800, #e03a1e);
+  --shutter-ink: #1e1509;
+  --shutter-border: rgba(255, 240, 195, 0.88);
+  --shutter-shadow: 0 8px 26px rgba(255, 184, 0, 0.42);
+
+  --hud-bg: rgba(22, 18, 14, 0.88);
+  --hud-text: #faf4e6;
+  --hud-sub: #d7c5ab;
+  --hud-border: rgba(255, 184, 0, 0.30);
+  --hud-active-bg: rgba(255, 184, 0, 0.26);
+  --hud-active-text: #ffe599;
+
+  --success: #fbbf24;
+  --success-bg: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.44);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.78);
+  --font-heading: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+/* === 4. 딥 포레스트 · 오로라 민트 (다크) === */
+[data-theme='aurora-forest'] {
+  --bg-deep: #061812;
+  --bg-deep-gradient: radial-gradient(circle at 82% 8%, rgba(52, 211, 153, 0.15), transparent 46%), #061812;
+  --bg-panel: rgba(11, 34, 26, 0.88);
+  --bg-card: #0e2a20;
+  --bg-chip: #163d2f;
+  --bg-inset: #091f17;
+  --bg-modal: #0c261d;
+  --bg-tabbar: rgba(5, 20, 15, 0.97);
+  --bg-toast: #0f3024;
+
+  --border-subtle: rgba(110, 231, 183, 0.22);
+  --border-bright: rgba(52, 211, 153, 0.65);
+
+  --text-main: #ecfdf5;
+  --text-sub: #99cbb8;
+  --text-page-title: #ecfdf5;
+  --text-page-sub: #99cbb8;
+  --text-card-main: #ecfdf5;
+  --text-card-sub: #99cbb8;
+
+  --accent: #34d399;
+  --accent-strong: #059669;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(52, 211, 153, 0.24);
+  --chip-active-text: #ffffff;
+  --cta-lip: #047857;
+
+  --shutter-bg: linear-gradient(135deg, #10b981, #0d9488);
+  --shutter-ink: #ffffff;
+  --shutter-border: rgba(209, 250, 229, 0.84);
+  --shutter-shadow: 0 8px 26px rgba(16, 185, 129, 0.42);
+
+  --hud-bg: rgba(8, 28, 21, 0.86);
+  --hud-text: #ecfdf5;
+  --hud-sub: #a7f3d0;
+  --hud-border: rgba(110, 231, 183, 0.28);
+  --hud-active-bg: rgba(52, 211, 153, 0.26);
+  --hud-active-text: #ffffff;
+
+  --success: #6ee7b7;
+  --success-bg: rgba(110, 231, 183, 0.16);
+  --danger: #fb7185;
+  --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.38);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.74);
+  --font-heading: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+/* === 5. 소프트 파스텔 · 새벽 노을 (라이트) === */
+[data-theme='pastel-dawn'] {
+  --bg-deep: #f3f5fc;
+  --bg-deep-gradient: radial-gradient(circle at 12% 8%, rgba(165, 180, 252, 0.24), transparent 45%), #f3f5fc;
+  --bg-panel: rgba(255, 255, 255, 0.94);
+  --bg-card: #ffffff;
+  --bg-chip: #e8ecf9;
+  --bg-inset: #eef2fc;
+  --bg-modal: #ffffff;
+  --bg-tabbar: rgba(255, 255, 255, 0.97);
+  --bg-toast: #ffffff;
+
+  --border-subtle: #d5ddf0;
+  --border-bright: #5b6ef5;
+
+  --text-main: #1b2234;
+  --text-sub: #546078;
+  --text-page-title: #1b2234;
+  --text-page-sub: #546078;
+  --text-card-main: #1b2234;
+  --text-card-sub: #546078;
+
+  --accent: #4f5de6;
+  --accent-strong: #5b6ef5;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(91, 110, 245, 0.16);
+  --chip-active-text: #323eb8;
+  --cta-lip: #3d4cc4;
+
+  --shutter-bg: linear-gradient(135deg, #ffd166, #ff8fab);
+  --shutter-ink: #2b1d12;
+  --shutter-border: rgba(255, 255, 255, 0.95);
+  --shutter-shadow: 0 8px 26px rgba(255, 160, 122, 0.42);
+
+  --hud-bg: rgba(15, 22, 54, 0.84);
+  --hud-text: #f8faff;
+  --hud-sub: #cbd5f5;
+  --hud-border: rgba(165, 180, 252, 0.34);
+  --hud-active-bg: rgba(91, 110, 245, 0.42);
+  --hud-active-text: #ffffff;
+
+  --success: #0d9488;
+  --success-bg: rgba(20, 184, 166, 0.14);
+  --danger: #e11d48;
+  --shadow-card: 0 6px 20px rgba(30, 41, 80, 0.08);
+  --shadow-modal: 0 22px 54px rgba(25, 35, 70, 0.25);
+  --font-heading: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* === 6. 로즈 와인 · 벨벳 성운 (다크) === */
+[data-theme='velvet-nebula'] {
+  --bg-deep: #170914;
+  --bg-deep-gradient: radial-gradient(circle at 20% 10%, rgba(244, 114, 182, 0.14), transparent 48%), #170914;
+  --bg-panel: rgba(38, 15, 32, 0.88);
+  --bg-card: #281022;
+  --bg-chip: #3c1934;
+  --bg-inset: #1f0b1a;
+  --bg-modal: #240e1e;
+  --bg-tabbar: rgba(20, 7, 17, 0.97);
+  --bg-toast: #311229;
+
+  --border-subtle: rgba(244, 145, 198, 0.24);
+  --border-bright: rgba(244, 114, 182, 0.68);
+
+  --text-main: #fdf2f8;
+  --text-sub: #dfb3cc;
+  --text-page-title: #fdf2f8;
+  --text-page-sub: #dfb3cc;
+  --text-card-main: #fdf2f8;
+  --text-card-sub: #dfb3cc;
+
+  --accent: #f472b6;
+  --accent-strong: #db2777;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(244, 114, 182, 0.24);
+  --chip-active-text: #ffffff;
+  --cta-lip: #9d174d;
+
+  --shutter-bg: linear-gradient(135deg, #ec4899, #d97706);
+  --shutter-ink: #ffffff;
+  --shutter-border: rgba(253, 230, 138, 0.82);
+  --shutter-shadow: 0 8px 26px rgba(236, 72, 153, 0.42);
+
+  --hud-bg: rgba(28, 10, 24, 0.86);
+  --hud-text: #fdf2f8;
+  --hud-sub: #f5b8da;
+  --hud-border: rgba(244, 145, 198, 0.30);
+  --hud-active-bg: rgba(244, 114, 182, 0.28);
+  --hud-active-text: #ffffff;
+
+  --success: #fbbf24;
+  --success-bg: rgba(251, 191, 36, 0.16);
+  --danger: #fb7185;
+  --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.42);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.76);
+  --font-heading: 'Gowun Batang', 'Noto Sans KR', serif;
+  color-scheme: dark;
+}
+
+/* === 야간 시력 보호 모드 (적색광 오버라이드 — 어떤 테마에서든 우선 적용) === */
+.app-shell.night-vision {
+  --bg-deep: #0a0000;
+  --bg-deep-gradient: #0a0000;
+  --bg-panel: rgba(28, 3, 3, 0.90);
+  --bg-card: rgba(38, 5, 5, 0.84);
+  --bg-chip: rgba(64, 8, 8, 0.72);
+  --bg-inset: rgba(22, 2, 2, 0.8);
+  --bg-modal: rgba(24, 3, 3, 0.97);
+  --bg-tabbar: rgba(18, 2, 2, 0.97);
+  --bg-toast: rgba(34, 4, 4, 0.96);
+
+  --border-subtle: rgba(255, 75, 75, 0.28);
+  --border-bright: rgba(255, 95, 95, 0.72);
+
+  --text-main: #ffb8b8;
+  --text-sub: #d67676;
+  --text-page-title: #ffb8b8;
+  --text-page-sub: #d67676;
+  --text-card-main: #ffb8b8;
+  --text-card-sub: #d67676;
+
+  --accent: #ff5252;
+  --accent-strong: #c92a2a;
+  --accent-ink: #ffe2e2;
+  --accent-glow: rgba(255, 70, 70, 0.28);
+  --chip-active-text: #ffe2e2;
+  --cta-lip: #861717;
+
+  --shutter-bg: linear-gradient(135deg, #b91c1c, #7f1d1d);
+  --shutter-ink: #ffdada;
+  --shutter-border: rgba(255, 130, 130, 0.75);
+  --shutter-shadow: 0 8px 24px rgba(200, 30, 30, 0.4);
+
+  --hud-bg: rgba(28, 3, 3, 0.88);
+  --hud-text: #ffb8b8;
+  --hud-sub: #d67676;
+  --hud-border: rgba(255, 80, 80, 0.34);
+  --hud-active-bg: rgba(255, 70, 70, 0.28);
+  --hud-active-text: #ffd6d6;
+
+  --success: #ff7b7b;
+  --success-bg: rgba(255, 80, 80, 0.16);
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  transition: background-color 0.22s ease, color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
