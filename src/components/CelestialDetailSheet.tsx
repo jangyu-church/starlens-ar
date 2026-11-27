@@ -97,10 +97,10 @@ export const CelestialDetailSheet: React.FC<CelestialDetailSheetProps> = ({
           onClick={() => onToggleGuide(target)}
         >
           <Compass size={16} />
-          {isGuided ? 'AR 길찾기 해제' : 'AR 화살표로 추적'}
+          {isGuided ? 'AR 추적 해제' : 'AR 길찾기'}
         </button>
         <button className="btn-primary" onClick={onCaptureSnapshot}>
-          <Camera size={16} />이 하늘 별자리 저장
+          <Camera size={16} /> 별자리 저장
         </button>
       </div>
     </div>

@@ -236,7 +236,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 <span className="detail-kicker">{sourceLabel(activeItem.source)}</span>
                 <h3>{activeItem.title}</h3>
               </div>
-              <button className="icon-btn" onClick={() => setActiveItem(null)}>
+              <button className="icon-btn" onClick={() => setActiveItem(null)} aria-label="상세 창 닫기">
                 <X size={18} />
               </button>
             </div>
@@ -304,7 +304,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 <div className="note-display-box">
                   <p>{activeItem.notes || '작성된 관측 메모가 없습니다. 메모 추가 버튼을 눌러 관측 기록을 남겨보세요.'}</p>
                   <button className="action-pill" onClick={() => setIsEditing(true)}>
-                    <Edit3 size={13} /> 제목·메모 편집
+                    <Edit3 size={13} /> 메모 편집
                   </button>
                 </div>
               )}
