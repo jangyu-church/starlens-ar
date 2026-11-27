@@ -170,7 +170,7 @@ export function App() {
         themeId: nextTheme.id,
         nightVisionRed: false,
       }));
-      showToast(`"${nextTheme.nameKo}" 테마로 전환되었습니다.`);
+      showToast(`${nextTheme.nameKo} 테마 적용`);
     },
     [showToast]
   );
@@ -179,12 +179,12 @@ export function App() {
     if (cameraActive) {
       stopCamera();
       stopGyro();
-      showToast('가상 플라네타리움 밤하늘 모드로 전환했습니다.');
+      showToast('가상 밤하늘 모드로 전환');
     } else {
       const camOk = await startCamera();
       await requestGyro();
       if (camOk) {
-        showToast('AR 카메라 활성화! 하늘로 스마트폰을 비춰보세요.');
+        showToast('AR 카메라 ON · 하늘을 비춰보세요');
       }
     }
   };
@@ -192,11 +192,11 @@ export function App() {
   const handleToggleGyroOnly = async () => {
     if (gyroActive) {
       stopGyro();
-      showToast('센서 추적을 끄고 터치 드래그 모드로 전환했습니다.');
+      showToast('수동 드래그 모드로 전환');
     } else {
       const ok = await requestGyro();
       if (ok) {
-        showToast('스마트폰 방향 센서 추적이 켜졌습니다.');
+        showToast('방향 센서 추적 ON');
       }
     }
   };
@@ -227,7 +227,7 @@ export function App() {
 
     await saveCapture(item);
     setCaptures((prev) => [item, ...prev]);
-    showToast('📸 현재 하늘 별자리 사진이 라이브러리에 저장되었습니다!');
+    showToast('📸 별자리 사진이 저장되었습니다');
   };
 
   const handleSaveFromPhotoSolver = async (payload: {
@@ -261,7 +261,7 @@ export function App() {
     };
     await saveCapture(item);
     setCaptures((prev) => [item, ...prev]);
-    showToast('✨ 판독된 밤하늘 별자리 사진을 라이브러리에 저장했습니다!');
+    showToast('✨ 판독된 별자리 사진 저장 완료');
   };
 
   const handleUpdateCapture = async (updated: SavedSkyCapture) => {
@@ -272,7 +272,7 @@ export function App() {
   const handleDeleteCapture = async (id: string) => {
     await deleteCaptureById(id);
     setCaptures((prev) => prev.filter((c) => c.id !== id));
-    showToast('라이브러리에서 사진을 삭제했습니다.');
+    showToast('사진이 삭제되었습니다');
   };
 
   const handleStartGuide = (target: SelectableTarget, jumpImmediately: boolean) => {
@@ -296,7 +296,7 @@ export function App() {
     if (gyroActive) stopGyro();
     window.setTimeout(() => {
       skyCanvasRef.current?.lookAtEquatorial(con.centerRa, con.centerDec);
-      showToast(`${con.nameKo} 방향으로 하늘 시선을 이동했습니다.`);
+      showToast(`${con.nameKo} 방향으로 이동`);
     }, 50);
   };
 
@@ -468,7 +468,7 @@ export function App() {
             <span className="brand-dot" />
             <div>
               <strong>StarLens AR</strong>
-              <span> · {location.label.split(' ')[0]}</span>
+              <span> · {location.label.split(' ')[0].replace(/(특별시|광역시)$/, '')}</span>
             </div>
           </div>
           <div className="page-top-actions">
@@ -479,7 +479,7 @@ export function App() {
               title="야간 시력 보호 적색 모드"
             >
               <Eye size={14} />
-              <span>야간모드</span>
+              <span className="hide-sm">야간모드</span>
             </button>
             <ThemePopover
               themeId={settings.themeId}
@@ -509,7 +509,7 @@ export function App() {
             if (gyroActive) stopGyro();
             window.setTimeout(() => {
               skyCanvasRef.current?.lookAtEquatorial(ra, dec);
-              showToast('판독된 사진 속 밤하늘 좌표로 이동했습니다.');
+              showToast('판독된 밤하늘 좌표로 이동');
             }, 60);
           }}
         />
@@ -553,7 +553,7 @@ export function App() {
         location={location}
         onSelectLocation={(loc) => {
           setLocation(loc);
-          showToast(`관측 위치를 '${loc.label}'(으)로 변경했습니다.`);
+          showToast(`관측 위치: ${loc.label}`);
         }}
         onRequestGps={requestGpsLocation}
         gpsLoading={gpsLoading}

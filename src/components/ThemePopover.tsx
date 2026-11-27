@@ -49,7 +49,7 @@ export const ThemePopover: React.FC<ThemePopoverProps> = ({
         title="디자인 · 색상 테마 변경"
       >
         <Palette size={15} />
-        <span className={variant === 'hud' ? 'theme-trigger-label hide-sm' : 'theme-trigger-label'}>
+        <span className="theme-trigger-label hide-sm">
           테마
         </span>
         <span className="trigger-swatches" aria-hidden="true">
